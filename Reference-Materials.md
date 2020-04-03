@@ -1,7 +1,7 @@
 # **Angular**
 
-https://www.tutorialspoint.com/angular2/angular2_hello_world.htm
-https://www.baeldung.com/spring-boot-angular-web
+* https://www.tutorialspoint.com/angular2/angular2_hello_world.htm
+* https://www.baeldung.com/spring-boot-angular-web
 
 # **Spring Boot**
 
