@@ -2,28 +2,31 @@
 
 **1. Installing the Angular dependency files**
 
-npm install -g @angular/cli
+_npm install -g @angular/cli_
 
 **2. Get version of angular installed**
 
-ng --version
+_ng --version_
 
-**3. Create a workspace for angular project and get into it
+**3. Create a workspace for angular project and get into it**
 
-md or mkdir <dir-name>
-cd <dir-name>
+_md or mkdir <dir-name>_
+
+_cd <dir-name>_
 
 **4. Create a new project**
 
-ng new <Project Name>
+_ng new project_name_
 
 Would you like to add Angular routing? Yes
 
 Which stylesheet format would you like to use? CSS
 
 **5. Open Visual Studio from the folder**
- i. Navigate to the Project folder =  cd <project-name>
- ii. Type "code ."
+
+ i. Navigate to the Project folder =  _cd project_name_
+
+ ii. Type _code ._
   
 **6. Code flow**
 
@@ -31,15 +34,17 @@ main.ts --> app.module.ts --> app.component.ts
 
 app.component.ts check selector (app-root) in index.html and replace
 
-**7. Go to Terminal menu and click on New Terminal
+**7. Go to Terminal menu and click on New Terminal**
 
-**8. Pull dependencies 
+**8. Pull dependencies**
 
-npm install
+_npm install_
 
-**9. Build the project
-ng build
+**9. Build the project**
 
-**10. Deploy and run it locally
-ng serve
+_ng build_
+
+**10. Deploy and run it locally**
+
+_ng serve_
 
