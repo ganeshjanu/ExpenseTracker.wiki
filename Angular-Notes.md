@@ -8,23 +8,38 @@ npm install -g @angular/cli
 
 ng --version
 
-**3. Create a new project**
+**3. Create a workspace for angular project and get into it
+
+md or mkdir <dir-name>
+cd <dir-name>
+
+**4. Create a new project**
 
 ng new <Project Name>
 
-_Router required?_ say Yes
+? What name would you like to use for the new workspace and initial project? y
+? Would you like to add Angular routing? Yes
+? Which stylesheet format would you like to use? CSS
 
-**4. Open Visual Studio from the folder**
- i. Navigate to the Project folder
+**5. Open Visual Studio from the folder**
+ i. Navigate to the Project folder =  cd <project-name>
  ii. Type "code ."
- 
- 
-**5. Code flow**
+  
+**6. Code flow**
 
 main.ts --> app.module.ts --> app.component.ts 
 
 app.component.ts check selector (app-root) in index.html and replace
 
+**7. Go to Terminal menu and click on New Terminal
+
+**8. Pull dependencies 
+
 npm install
+
+**9. Build the project
 ng build
+
+**10. Deploy and run it locally
 ng serve
+
