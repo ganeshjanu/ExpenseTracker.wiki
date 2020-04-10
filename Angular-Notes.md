@@ -17,9 +17,9 @@ cd <dir-name>
 
 ng new <Project Name>
 
-? What name would you like to use for the new workspace and initial project? y
-? Would you like to add Angular routing? Yes
-? Which stylesheet format would you like to use? CSS
+Would you like to add Angular routing? Yes
+
+Which stylesheet format would you like to use? CSS
 
 **5. Open Visual Studio from the folder**
  i. Navigate to the Project folder =  cd <project-name>
