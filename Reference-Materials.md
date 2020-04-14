@@ -9,3 +9,7 @@
 
 # Microservices
 * https://12factor.net/
+
+# Swagger /  OAS(Open API Specification)
+*https://swagger.io/specification/
+*https://editor.swagger.io/ 
