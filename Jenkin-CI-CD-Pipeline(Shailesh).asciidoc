@@ -1,57 +1,111 @@
 ========Run Jenkin on local docker env or EC2 instance========
+
 1)docker network create jenkins
+
 2)docker volume create jenkins-docker-certs
+
 3)docker volume create jenkins-data
+
 4)docker container run --name jenkins-docker --rm --detach ^
+
  --privileged --network jenkins --network-alias docker ^
+
  --env DOCKER_TLS_CERTDIR=/certs ^
+
  --volume jenkins-docker-certs:/certs/client ^
+
  --volume jenkins-data:/var/jenkins_home ^
+
  docker:dind
+
+
 5) docker container run --name jenkins-blueocean --rm --detach ^
+
 	  --network jenkins --env DOCKER_HOST=tcp://docker:2376 ^
+
 	  --env DOCKER_CERT_PATH=/certs/client --env DOCKER_TLS_VERIFY=1 ^
+
 	  --volume jenkins-data:/var/jenkins_home ^
+
 	  --volume jenkins-downloads:/var/jenkins_home/downloads ^
+
 	  --volume jenkins-docker-certs:/certs/client:ro ^
+
 	  --publish 9000:8080 --publish 50000:50000 jenkinsci/blueocean
+
 6) check logs to get default password
+
 	docker container logs jenkins-blueocean 
 	docker container exec -it jenkins-blueocean bash
+
 	cat /var/jenkins_home/secrets/initialAdminPassword
+
 7) to start Jenkin gui
+
   go to localhost:9000 or vm ip:9000
+
 8)  Manage-Jenkin-> Configure System -> Global properties
+
    JAVA_HOME /usr/lib/jvm/java-1.8-openjdk
+
    MVN_OPTS   -Xms256m -Xmx512m
+
 9)  Global tool configuration
+
     MAVEN  select download installer from apache mvn 
+
 10)	for email notification configure smtp 
+
 	smtp.gmail.com smtp port 465
+
 	https://myaccount.google.com/lesssecureapps
+
 	enable allow less secure app on chrome app
+
 11) Jenkin home-> new item->pipeline->employee-pipeline
-node 
+
+node
+ 
 {
+
     stage('GIT Checkout')
+
 	{
+
      git branch: 'shailesh2', credentialsId: 'git-cred', url: 'https://github.com/ganeshjanu/ExpenseTracker'
+
     }
+
     stage('MVN Build')
+
 	{
+
         def mvnHome = tool name: 'MAVEN', type: 'maven'
+
         def mvnCMD = "${mvnHome}/bin/mvn"
+
         sh "${mvnCMD} -f employee/pom.xml clean package"
-    }          
-    stage('Build docker image for docker hub')
-	{
-	    //build and tag image
-        sh 'docker build -f employee/Dockerfile -t <DockerHubUserid>/employee-app:1.0.0 ./employee'
+
     }
+          
+    stage('Build docker image for docker hub')
+
+	{
+
+	    //build and tag image
+
+        sh 'docker build -f employee/Dockerfile -t <DockerHubUserid>/employee-app:1.0.0 ./employee'
+
+    }
+
     stage('Push docker image to docker repo')
+
     {
+
         withCredentials([string(credentialsId: 'dockercred', variable: 'dockercred')]) 
+
         {
+
             sh "docker login -u <DockerHubUserid> -p ${dockercred}"
         }
     
