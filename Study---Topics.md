@@ -28,7 +28,7 @@ TOPICS
 
     11. Jenkins – CI/CD Pipeline – trigger CFT and deploy to ECS (deploy to EC2/ECS via CFT is Pending)
 
-    12. SonarCube & CheckMarx
+    12. SonarCube, JACOCO, Junit Sure fire reports & CheckMarx
 
     13. Swagger
 
