@@ -53,3 +53,5 @@ TOPICS
     22. Spring Cloud Config. – (pending from Shailesh).
 
     23. Spring cloud bootstrap properties on the AWS.(pending)
+   
+    24. Spring Boot Admin
