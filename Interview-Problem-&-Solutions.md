@@ -1,16 +1,17 @@
-# **JPMorgan Chase Bank
+# JPMorgan Chase Bank
 -------------------
 
 Round - 1
 ----------
 
-
-*Convert Binary to Integer
+Convert Binary to Integer
 --------------------------
 
-*101 = 5
-*111 = 7
-*1001 = 9
+101 = 5
+
+111 = 7
+
+1001 = 9
 
 public long convertBinaryToNumber(String binaryText) {
 if(binaryText == null || binaryText.trim().length == 0 ) {
@@ -31,14 +32,18 @@ for(int idx = length - 2; idx >= 0; idx --) {
 
 }
 
-*Write Sample jUnit Test case method
+Write Sample jUnit Test case method
 --------------------------------------
-*testNull()
-*testEmpty()
-*testNonInteger()
-*testInteger()
+
+testNull()
+
+testEmpty()
+
+testNonInteger()
+
+testInteger()
+
 
 Round - 2
 -----------
 
-2.
