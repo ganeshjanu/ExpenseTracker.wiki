@@ -60,3 +60,31 @@ testInteger()
 Round - 2
 -----------
 
+Remove the duplicates and returns the unique list on the same order
+
+Hit, Hot, Like, Hot, Goal, Like
+
+Hit, Hot, Like, Goal
+
+public List<String> getUniqueList(List<String> inputList) {
+
+List<String> uniqueList = new ArrayList<String>();
+
+Iterator<String> inputItr = inputList.iterator();
+
+while(inputItr.hasNext()) {
+
+	String currentStr = inputItr.next();
+
+	if(!uniqueList.contains(currentStr)) {
+
+		uniqueList.add(currentStr);
+
+	}
+
+}
+
+return uniqueList;
+
+}
+
