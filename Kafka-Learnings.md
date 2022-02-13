@@ -16,6 +16,8 @@ Kafka Cluster
 
 Brokers(integer)
 
+
+https://cloudbugs.sridhru.com/
 Fault Tolerance/Persistance
 
 Topic Replication Factor - > 1, each partiition in a topic is replicated twice if RF = 2
